@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EID Agency | رحلة نجاحك تبدأ هنا</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="welcomeScreen" class="welcome-screen">
+        <div class="welcome-green-side">
+            <img src="eid-logo.png" alt="EID Logo" class="welcome-logo-large">
+            <h1 class="welcome-title">EID Agency</h1>
+            <h1 class="welcome-title-ar">أهلاً بيك في EID</h1>
+            <p>وكالتك المتكاملة للنمو الرقمي.<br>إحنا هنا عشان نكبر البيزنس بتاعك.</p>
+        </div>
+        
+        <div class="welcome-form-side">
+            <h2>نتشرف باسمك؟</h2>
+            <p style="color: var(--text-light); margin-bottom: 20px;">عشان رحلة نجاحك تبدأ، حابين نعرفك بنفسنا ونعرفك.</p>
+            
+            <div class="welcome-socials">
+                <a href="https://www.facebook.com/share/1CGeSRwAQy/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/gen.z966?igsh=amk2OWs0d2U5YTY0" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@gen_z966" target="_blank"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.linkedin.com/in/adel-galal-025112387" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+
+            <div class="input-container">
+                <i class="fas fa-user"></i>
+                <input type="text" id="guestName" placeholder="اكتب اسمك هنا يا بطل..." onkeypress="handleEnter(event)">
+            </div>
+            
+            <button class="start-btn" onclick="startJourney()">ابدأ الرحلة <i class="fas fa-arrow-left" style="margin-right: 8px;"></i></button>
+        </div>
+    </div>
+
+    <div id="mainSite" class="main-site hidden">
+        
+        <nav>
+            <img src="eid-logo.png" alt="EID" class="nav-logo">
+            <div class="nav-icons">
+                <i class="fas fa-sun nav-btn" id="themeBtn" onclick="toggleTheme()" title="تغيير المظهر"></i>
+                <button class="contact-nav-btn" onclick="contactWhatsApp('generic')">تواصل معانا</button>
+            </div>
+        </nav>
+
+        <header>
+            <div class="greeting-badge">مرحباً يا <span id="displayName">صديقي</span> 👋</div>
+            <h1 class="main-heading">إحنا مش مجرد وكالة، إحنا <span>شريك نجاحك</span>.</h1>
+            <p class="sub-heading">بندمج بين قوة الإبداع البشري وسرعة الذكاء الاصطناعي عشان نوصلك لهدفك بأعلى جودة وفي أسرع وقت. جاهز نكسر الدنيا؟</p>
+        </header>
+
+        <div class="container">
+            <div class="section-header">
+                <h2>إزاي هنساعدك تكبر؟</h2>
+                <p>اختار الخدمة اللي البيزنس بتاعك محتاجها دلوقتي</p>
+            </div>
+
+            <div class="bento-grid">
+                
+                <div class="bento-card" onclick="openServiceDetails('design')">
+                    <div class="card-icon"><i class="fas fa-layer-group"></i></div>
+                    <h3>باكدج الجرافيك والسوشيال</h3>
+                    <p>تصميمات تخطف العين، إدارة قوية لصفحاتك، وإعلانات مولدة بالذكاء الاصطناعي تضمنلك تفاعل ومبيعات.</p>
+                    <span class="explore-btn">اكتشف الباكدج</span>
+                </div>
+
+                <div class="bento-card" onclick="openServiceDetails('web')">
+                    <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>برمجة المواقع والمتاجر</h3>
+                    <p>موقعك هو واجهتك قدام العالم. بنعملك موقع سريع، شيك، وبيشتغل على الموبايل كأنه أبلكيشن.</p>
+                    <span class="explore-btn">اكتشف الخدمة</span>
+                </div>
+
+                <div class="bento-card" onclick="openServiceDetails('pos')">
+                    <div class="card-icon"><i class="fas fa-cash-register"></i></div>
+                    <h3>سيستم محلات (POS)</h3>
+                    <p>وفر وقتك ومجهودك. سيستم كاشير ومخازن متكامل يظبطلك حساباتك ويحميك من أي لغبطة.</p>
+                    <span class="explore-btn">اكتشف السيستم</span>
+                </div>
+
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <img src="eid-logo.png" alt="EID" class="footer-logo">
+                <p>EID Agency - Elite Innovative Digital</p>
+                <div class="welcome-socials" style="margin-top: 20px;">
+                    <a href="https://www.facebook.com/share/1CGeSRwAQy/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/gen.z966?igsh=amk2OWs0d2U5YTY0" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@gen_z966" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.linkedin.com/in/adel-galal-025112387" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <p style="font-size: 0.9rem; margin-top: 30px; opacity: 0.6;">© 2026 EID Agency. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <div class="modal" id="serviceModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('serviceModal')">&times;</span>
+            <div id="serviceIcon" class="modal-icon"></div>
+            <h2 id="serviceTitle" class="modal-title"></h2>
+            <p id="serviceDesc" class="modal-desc"></p>
+            
+            <div class="portfolio-area">
+                <h4>نماذج من شغلنا:</h4>
+                <div class="projects-grid" id="projectsContainer"></div>
+            </div>
+            
+            <button class="whatsapp-btn" onclick="contactWhatsApp('service')">
+                <i class="fab fa-whatsapp"></i> اطلبها دلوقتي
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="mediaModal" style="z-index: 3000;">
+        <span class="close-modal" onclick="closeModal('mediaModal')" style="color: white; right: 40px; top: 30px; font-size: 3rem;">&times;</span>
+        <div class="media-container">
+            <img id="mediaImage" src="" alt="Portfolio Image">
+            <video id="mediaVideo" controls>
+                <source src="" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

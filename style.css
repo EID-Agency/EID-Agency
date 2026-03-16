@@ -1,0 +1,243 @@
+/* --- المتغيرات الأساسية (الوضع الفاتح - ستايل Bento Box الحديث السلس) --- */
+:root {
+    --bg-color: #f4f7f6; /* لون أوف وايت مريح جداً مستوحى من صورتك */
+    --card-bg: #ffffff;
+    --text-main: #1e293b; /* كحلي غامق بدل الأسود */
+    --text-light: #64748b;
+    
+    /* باليتة الألوان الخضراء اللي طلبتها */
+    --primary: #3AB397; /* الأخضر الأساسي السلس */
+    --primary-dark: #2c8571; /* درجة أغمق للوجو والنصوص الهامة */
+    
+    --accent: #f97316;  /* برتقالي حيوي لكسر الألوان وجذب الانتباه */
+    --border-radius: 24px;
+    --shadow: 0 10px 40px rgba(58, 179, 151, 0.08);
+    --modal-overlay: rgba(255, 255, 255, 0.8);
+
+    /* --- تظبيط اللوجو في الوضع الفاتح (على خلفية بيضاء) --- */
+    /* إخفاء الخلفية السوداء تماماً */
+    --logo-blend: screen; 
+    /* تحويل لون رسمة اللوجو من أبيض للون أخضر غامق يليق مع البراند */
+    --logo-filter: grayscale(1) brightness(0.2) sepia(1) hue-rotate(120deg) saturate(4);
+}
+
+/* --- الوضع الليلي (Dark Mode) - فخم وجامد بلمسات تيل --- */
+[data-theme="dark"] {
+    --bg-color: #0f172a; /* كحلي غامق جداً (ليلي فخم) */
+    --card-bg: #1e293b;
+    --text-main: #f8fafc;
+    --text-light: #94a3b8;
+    --primary: #2dd4bf; /* أخضر/تيل فاتح ومنور جوه الضلمة */
+    --primary-dark: #2dd4bf; 
+    --accent: #fb923c;
+    --shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    --modal-overlay: rgba(15, 23, 42, 0.9);
+
+    /* --- تظبيط اللوجو في الوضع الليلي (على خلفية كحلي) --- */
+    /* إخفاء الخلفية السوداء، وترك رسمة اللوجو بيضاء ومنورة (Glow) */
+    --logo-blend: screen; 
+    --logo-filter: brightness(1.8) drop-shadow(0 0 8px rgba(45, 212, 191, 0.6));
+}
+
+* { box-sizing: border-box; font-family: 'Cairo', sans-serif; transition: background 0.4s, color 0.4s, filter 0.4s, mix-blend-mode 0.4s; }
+body { margin: 0; background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; }
+
+/* ------------------------------------------------ */
+/* تطبيق تأثيرات اللوجو الموحدة (إخفاء الأسود وظبط اللون) */
+/* ------------------------------------------------ */
+.nav-logo, .welcome-logo-large, .footer-logo {
+    mix-blend-mode: var(--logo-blend); /* الخدعة الأساسية لإخفاء الأسود */
+    filter: var(--logo-filter); /* تظبيط لون الرسمة */
+    object-fit: contain; /* للحفاظ على أبعاد اللوجو */
+}
+
+/* ------------------------------------------------ */
+/* 1. Welcome Screen (شاشة الدخول المنقسمة) */
+/* ------------------------------------------------ */
+.welcome-screen {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    display: flex; z-index: 9999; background: var(--bg-color);
+    transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.welcome-screen.slide-up { transform: translateY(-100%); }
+
+.welcome-green-side {
+    flex: 1; background-color: #319780; /* درجة أخضر أعمق قليلاً للخلفية الكبيرة */
+    color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    border-radius: 50px 0 0 50px; padding: 40px; position: relative; overflow: hidden;
+}
+/* اللوجو الكبير في شاشة الترحيب */
+.welcome-logo-large { 
+    width: 160px; /* حجم كبير ومناسب */
+    height: auto;
+    margin-bottom: 30px; 
+    animation: pulse 3s infinite; 
+    /* في الخلفية الخضراء، نريد اللوجو أبيض دائماً */
+    mix-blend-mode: screen !important; filter: brightness(2) !important;
+}
+@keyframes pulse { 0% {transform: scale(1);} 50% {transform: scale(1.05);} 100% {transform: scale(1);} }
+.welcome-title { font-size: 3rem; font-weight: 900; margin: 0; letter-spacing: -1px; }
+.welcome-title-ar { font-size: 2.5rem; margin: 10px 0; font-weight: 800; }
+.welcome-green-side p { font-size: 1.15rem; line-height: 1.7; opacity: 0.95; font-weight: 600; max-width: 400px; }
+
+.welcome-form-side {
+    flex: 1; background: var(--card-bg);
+    display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px;
+}
+.welcome-form-side h2 { font-size: 2.2rem; margin-bottom: 5px; color: var(--text-main); font-weight: 800; }
+
+.welcome-socials { display: flex; gap: 15px; margin-bottom: 30px; }
+.welcome-socials a {
+    width: 45px; height: 45px; border-radius: 12px; background: var(--bg-color); color: var(--text-main);
+    display: flex; justify-content: center; align-items: center; font-size: 1.2rem;
+    text-decoration: none; border: 1px solid rgba(0,0,0,0.05); transition: 0.3s;
+}
+.welcome-socials a:hover { background: var(--primary); color: white; transform: translateY(-3px); border-color: var(--primary); }
+
+.input-container { position: relative; width: 80%; max-width: 350px; margin-bottom: 25px; }
+.input-container i { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: var(--primary); font-size: 1.2rem; z-index: 2; }
+.input-container input {
+    width: 100%; padding: 18px 55px 18px 18px; border-radius: 16px; border: 2px solid rgba(0,0,0,0.05);
+    background: var(--bg-color); color: var(--text-main); font-size: 1.05rem; font-weight: 700; outline: none; transition: 0.3s;
+}
+.input-container input:focus { border-color: var(--primary); background: var(--card-bg); box-shadow: 0 0 15px rgba(58, 179, 151, 0.1); }
+
+.start-btn {
+    background: var(--primary); color: white; border: none; padding: 18px 40px; border-radius: 16px;
+    font-size: 1.15rem; font-weight: 800; cursor: pointer; width: 80%; max-width: 350px; transition: 0.3s;
+    box-shadow: 0 10px 25px rgba(58, 179, 151, 0.3);
+}
+.start-btn:hover { transform: scale(1.03); background: var(--text-main); color: var(--card-bg); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+
+@media (max-width: 768px) {
+    .welcome-screen { flex-direction: column; }
+    .welcome-green-side { border-radius: 0 0 40px 40px; padding: 30px; flex: 0.7; }
+    .welcome-title { font-size: 2.2rem; }
+    .welcome-title-ar { font-size: 1.8rem; }
+    .welcome-logo-large { width: 110px; margin-bottom: 20px; }
+    .welcome-form-side { flex: 1; padding: 20px; justify-content: flex-start; padding-top: 40px; }
+    .welcome-form-side h2 { font-size: 1.8rem; }
+}
+
+/* ------------------------------------------------ */
+/* 2. Main Site & Bento Grid */
+/* ------------------------------------------------ */
+.hidden { display: none !important; }
+
+nav {
+    display: flex; justify-content: space-between; align-items: center; padding: 15px 5%;
+    background: rgba(var(--card-bg), 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+/* اللوجو في الهيدر العلوي */
+.nav-logo { 
+    height: 45px; /* حجم مناسب وواضح */
+    width: auto;
+}
+.nav-icons { display: flex; align-items: center; gap: 20px; }
+.nav-btn { font-size: 1.35rem; color: var(--text-light); cursor: pointer; transition: 0.3s; }
+.nav-btn:hover { color: var(--primary); transform: scale(1.1); }
+.contact-nav-btn {
+    background: var(--primary); color: white; border: none; padding: 10px 24px;
+    border-radius: 50px; font-weight: 700; cursor: pointer; transition: 0.3s; font-size: 0.95rem;
+    box-shadow: 0 4px 10px rgba(58, 179, 151, 0.2);
+}
+.contact-nav-btn:hover { background: var(--text-main); color: var(--card-bg); transform: translateY(-2px); }
+
+header { padding: 90px 5% 60px; text-align: center; max-width: 950px; margin: 0 auto; }
+.greeting-badge {
+    display: inline-block; background: rgba(58, 179, 151, 0.1); color: var(--primary-dark); padding: 9px 22px;
+    border-radius: 50px; font-weight: 800; font-size: 1rem; margin-bottom: 25px;
+    border: 1px solid rgba(58, 179, 151, 0.15);
+}
+[data-theme="dark"] .greeting-badge { color: var(--primary); background: rgba(45, 212, 191, 0.1); }
+
+.main-heading { font-size: 3.8rem; font-weight: 900; margin: 0 0 25px; line-height: 1.15; letter-spacing: -1.5px; }
+.main-heading span { color: var(--primary); position: relative; }
+.main-heading span::after { content: ''; position: absolute; bottom: 8px; left: 0; width: 100%; height: 8px; background: rgba(58, 179, 151, 0.15); border-radius: 4px; z-index: -1; }
+.sub-heading { font-size: 1.25rem; color: var(--text-light); line-height: 1.8; max-width: 700px; margin: 0 auto; font-weight: 600; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 40px 5% 80px; }
+.section-header { text-align: center; margin-bottom: 50px; }
+.section-header h2 { font-size: 2.5rem; margin: 0 0 10px; font-weight: 800; }
+.section-header p { color: var(--primary); font-weight: 800; font-size: 1.1rem; }
+
+.bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+.bento-card {
+    background: var(--card-bg); border-radius: var(--border-radius); padding: 45px 35px;
+    box-shadow: var(--shadow); transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1); cursor: pointer; position: relative; overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.01); display: flex; flex-direction: column; justify-content: space-between;
+}
+.bento-card:hover { transform: translateY(-12px) scale(1.02); box-shadow: 0 30px 60px rgba(58, 179, 151, 0.15); border-color: rgba(58, 179, 151, 0.2); }
+[data-theme="dark"] .bento-card:hover { border-color: rgba(45, 212, 191, 0.3); box-shadow: 0 30px 60px rgba(0,0,0,0.4); }
+
+.card-icon {
+    width: 65px; height: 65px; border-radius: 18px; background: rgba(58, 179, 151, 0.1);
+    color: var(--primary); display: flex; justify-content: center; align-items: center; font-size: 2rem; margin-bottom: 25px;
+    border: 1px solid rgba(58, 179, 151, 0.1);
+}
+[data-theme="dark"] .card-icon { background: rgba(45, 212, 191, 0.1); border-color: rgba(45, 212, 191, 0.1); }
+
+.bento-card h3 { font-size: 1.5rem; margin: 0 0 18px; font-weight: 800; letter-spacing: -0.5px; }
+.bento-card p { color: var(--text-light); font-size: 1rem; line-height: 1.7; margin: 0 0 25px; flex-grow: 1; font-weight: 600; }
+.explore-btn { color: var(--accent); font-weight: 900; font-size: 0.95rem; align-self: flex-start; display: flex; align-items: center; gap: 5px; transition: 0.3s; }
+.explore-btn::after { content: '←'; transition: 0.3s; }
+.bento-card:hover .explore-btn { gap: 10px; color: var(--primary-dark); }
+[data-theme="dark"] .bento-card:hover .explore-btn { color: var(--primary); }
+
+/* ------------------------------------------------ */
+/* 3. Modals & Portfolio */
+/* ------------------------------------------------ */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: var(--modal-overlay);
+    backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 2000;
+    padding: 20px; transition: 0.3s;
+}
+.modal-content {
+    background: var(--card-bg); width: 100%; max-width: 650px; padding: 45px;
+    border-radius: var(--border-radius); box-shadow: 0 30px 70px rgba(0,0,0,0.3); position: relative;
+    max-height: 90vh; overflow-y: auto; text-align: center; border: 1px solid rgba(58, 179, 151, 0.1);
+}
+[data-theme="dark"] .modal-content { border-color: rgba(45, 212, 191, 0.1); }
+
+.close-modal { position: absolute; top: 20px; right: 25px; font-size: 2.2rem; color: var(--text-light); cursor: pointer; transition: 0.3s; opacity: 0.5; }
+.close-modal:hover { color: var(--accent); transform: rotate(90deg); opacity: 1; }
+
+.modal-icon { font-size: 3.5rem; color: var(--primary); margin-bottom: 25px; opacity: 0.9; }
+.modal-title { font-size: 2rem; margin: 0 0 15px; font-weight: 800; letter-spacing: -1px; }
+.modal-desc { color: var(--text-light); line-height: 1.8; margin-bottom: 35px; font-size: 1.05rem; font-weight: 600; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+.portfolio-area { text-align: right; background: var(--bg-color); padding: 25px; border-radius: 18px; margin-bottom: 30px; border: 1px solid rgba(0,0,0,0.03); }
+.portfolio-area h4 { margin: 0 0 18px; color: var(--text-main); font-weight: 800; font-size: 1.1rem; }
+.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.project-item {
+    height: 90px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    background-size: cover; background-position: center; cursor: pointer; color: white; font-weight: 800; font-size: 0.85rem;
+    position: relative; overflow: hidden; transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.project-item::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.2)); }
+.project-item span { position: relative; z-index: 2; padding: 5px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+.project-item:hover { transform: scale(1.05) translateY(-3px); box-shadow: 0 10px 20px rgba(58, 179, 151, 0.2); }
+
+.whatsapp-btn {
+    width: 100%; background: #25D366; color: white; border: none; padding: 16px; border-radius: 14px;
+    font-size: 1.1rem; font-weight: 800; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 12px; transition: 0.3s;
+    box-shadow: 0 10px 20px rgba(37, 211, 102, 0.25);
+}
+.whatsapp-btn:hover { background: #1ebe57; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4); }
+
+/* عارض الميديا */
+.media-container { width: 100%; display: flex; justify-content: center; padding: 20px; }
+.media-container img, .media-container video { max-width: 100%; max-height: 85vh; border-radius: 16px; box-shadow: 0 25px 50px rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.1); }
+
+/* Footer */
+footer { padding: 60px 5%; text-align: center; border-top: 1px solid rgba(0,0,0,0.04); margin-top: 60px; background: var(--card-bg); }
+/* اللوجو في الفوتر السفلية */
+.footer-logo { 
+    height: 55px; /* حجم كبير وواضح */
+    width: auto;
+    opacity: 0.8; 
+    margin-bottom: 15px; 
+}
+.footer-content p { font-weight: 700; color: var(--text-main); margin: 0; }
